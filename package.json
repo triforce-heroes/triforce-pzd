@@ -1,0 +1,42 @@
+{
+  "name": "@triforce-heroes/triforce-pzd",
+  "description": "Extract and rebuild .pzd files.",
+  "version": "1.0.0",
+  "license": "Apache License 2.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./Extract": "./dist/Extract.js",
+    "./Rebuild": "./dist/Rebuild.js"
+  },
+  "scripts": {
+    "build": "rimraf ./dist && node esbuild.config.mjs && npm run build:types",
+    "build:types": "tsc -p tsconfig.build.json",
+    "build:watch": "node esbuild.config.mjs -- --watch",
+    "prettier": "prettier --check ./src",
+    "prettier:fix": "prettier --write ./src",
+    "eslint": "eslint ./src",
+    "eslint:fix": "eslint --fix ./src",
+    "tools:watch": "tsx watch ./tools/watch.ts",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "@rheactor/eslint-config-rheactor": "github:rheactor/eslint-config-rheactor",
+    "@swc/cli": "^0.7.8",
+    "@swc/core": "^1.13.20",
+    "@triforce-heroes/triforce-core": "github:triforce-heroes/triforce-core",
+    "@triforce-heroes/triforce-publisher": "github:triforce-heroes/triforce-publisher",
+    "@types/node": "^24.6.2",
+    "chokidar": "^4.0.3",
+    "dotenv": "^17.2.3",
+    "esbuild": "^0.25.10",
+    "eslint": "^9.37.0",
+    "prettier": "^3.6.2",
+    "rimraf": "^6.0.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
